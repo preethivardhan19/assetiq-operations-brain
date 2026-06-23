@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AssetIQ Operations Brain</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="rail" aria-label="Primary">
+        <div class="brand">
+          <span class="brand-mark">AI</span>
+          <div>
+            <strong>AssetIQ</strong>
+            <span>Operations Brain</span>
+          </div>
+        </div>
+        <nav class="nav-list" aria-label="Sections">
+          <button class="nav-item active" data-view="command">Command</button>
+          <button class="nav-item" data-view="copilot">Copilot</button>
+          <button class="nav-item" data-view="graph">Knowledge Graph</button>
+          <button class="nav-item" data-view="maintenance">Maintenance</button>
+          <button class="nav-item" data-view="compliance">Compliance</button>
+          <button class="nav-item" data-view="ingestion">Ingestion</button>
+        </nav>
+        <div class="rail-footer">
+          <span>Phase 2 prototype</span>
+          <strong>Problem 8</strong>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Industrial Knowledge Intelligence</p>
+            <h1>Unified Asset and Operations Brain</h1>
+          </div>
+          <div class="top-actions">
+            <button class="icon-button" id="refreshBtn" title="Refresh intelligence">R</button>
+            <button class="primary-button" id="auditPackBtn">Generate audit pack</button>
+          </div>
+        </header>
+
+        <section class="metric-grid" aria-label="System metrics">
+          <article class="metric">
+            <span>Documents indexed</span>
+            <strong id="metricDocs">0</strong>
+          </article>
+          <article class="metric">
+            <span>Extracted entities</span>
+            <strong id="metricEntities">0</strong>
+          </article>
+          <article class="metric warning">
+            <span>Open risk signals</span>
+            <strong id="metricRisks">0</strong>
+          </article>
+          <article class="metric good">
+            <span>Avg. answer confidence</span>
+            <strong id="metricConfidence">0%</strong>
+          </article>
+        </section>
+
+        <section class="view active" id="command" aria-label="Command center">
+          <div class="command-grid">
+            <section class="panel wide">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Live intelligence</p>
+                  <h2>Ask across maintenance, safety, quality, and inspection records</h2>
+                </div>
+                <select id="personaSelect" aria-label="Persona">
+                  <option value="maintenance">Maintenance engineer</option>
+                  <option value="safety">Safety officer</option>
+                  <option value="quality">Quality lead</option>
+                  <option value="plant">Plant head</option>
+                </select>
+              </div>
+              <div class="query-row">
+                <input id="queryInput" type="search" value="Why is P-204 showing repeated seal failures and what should the next shift do?" aria-label="Ask AssetIQ">
+                <button class="primary-button" id="askBtn">Ask</button>
+              </div>
+              <div class="answer-box" id="answerBox"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading compact">
+                <h2>Priority actions</h2>
+              </div>
+              <div class="action-list" id="priorityActions"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading compact">
+                <h2>Evidence trail</h2>
+              </div>
+              <div class="timeline" id="evidenceTimeline"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="copilot" aria-label="Copilot">
+          <div class="split-layout">
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">RAG copilot</p>
+                  <h2>Query results with citations</h2>
+                </div>
+              </div>
+              <div class="suggestion-grid" id="suggestions"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Source documents</p>
+                  <h2>Indexed plant memory</h2>
+                </div>
+              </div>
+              <div class="document-list" id="documentList"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="graph" aria-label="Knowledge graph">
+          <section class="panel graph-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Entity graph</p>
+                <h2>Equipment, procedures, failures, and regulations linked together</h2>
+              </div>
+              <select id="graphFilter" aria-label="Graph filter">
+                <option value="all">All entities</option>
+                <option value="equipment">Equipment</option>
+                <option value="risk">Risk</option>
+                <option value="regulation">Regulation</option>
+              </select>
+            </div>
+            <div class="graph-wrap">
+              <svg id="knowledgeGraph" role="img" aria-label="Knowledge graph visualization"></svg>
+              <aside class="node-details" id="nodeDetails"></aside>
+            </div>
+          </section>
+        </section>
+
+        <section class="view" id="maintenance" aria-label="Maintenance">
+          <div class="split-layout">
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">RCA agent</p>
+                  <h2>Maintenance intelligence</h2>
+                </div>
+              </div>
+              <div class="asset-selector" id="assetSelector"></div>
+              <div class="rca-box" id="rcaBox"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-heading compact">
+                <h2>Predicted work queue</h2>
+              </div>
+              <div class="work-queue" id="workQueue"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="compliance" aria-label="Compliance">
+          <div class="split-layout">
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Audit intelligence</p>
+                  <h2>Regulatory and quality gaps</h2>
+                </div>
+              </div>
+              <div class="compliance-list" id="complianceList"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-heading compact">
+                <h2>Generated evidence package</h2>
+              </div>
+              <pre id="auditPack" class="audit-pack"></pre>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="ingestion" aria-label="Ingestion">
+          <div class="split-layout">
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Document intelligence</p>
+                  <h2>Simulated universal ingestion</h2>
+                </div>
+              </div>
+              <label class="drop-zone" for="fileInput">
+                <input id="fileInput" type="file" accept=".txt,.csv,.md">
+                <span>Load a text, CSV, or Markdown plant record</span>
+                <strong>Extract entities and link to the graph</strong>
+              </label>
+              <div id="ingestionResult" class="ingestion-result"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-heading compact">
+                <h2>Pipeline stages</h2>
+              </div>
+              <div class="pipeline">
+                <span>OCR / Parser</span>
+                <span>Entity extraction</span>
+                <span>Knowledge graph</span>
+                <span>RAG index</span>
+                <span>Agents</span>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
